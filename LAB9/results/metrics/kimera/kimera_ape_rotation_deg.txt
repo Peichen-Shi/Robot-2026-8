@@ -1,0 +1,11 @@
+APE w.r.t. rotation angle in degrees (deg)
+(with SE(3) Umeyama alignment)
+
+       max	3.123644
+      mean	1.900435
+    median	1.959722
+       min	0.440516
+      rmse	2.075848
+       sse	3490.407766
+       std	0.835161
+

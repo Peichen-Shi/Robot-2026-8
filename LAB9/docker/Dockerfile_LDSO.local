@@ -1,0 +1,36 @@
+FROM orbslam:latest
+
+ENV DEBIAN_FRONTEND=noninteractive
+WORKDIR /workspace
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+         libgoogle-glog-dev \
+         libgtest-dev \
+         libsuitesparse-dev \
+         libzip-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY third_party/LDSO-master /workspace/LDSO
+
+RUN cd /workspace/LDSO/thirdparty/DBoW3 \
+    && mkdir build \
+    && cd build \
+    && cmake -DCMAKE_BUILD_TYPE=Release .. \
+    && make -j$(nproc)
+
+RUN cd /workspace/LDSO/thirdparty/g2o \
+    && mkdir build \
+    && cd build \
+    && cmake -DCMAKE_BUILD_TYPE=Release .. \
+    && make -j$(nproc)
+
+RUN cd /workspace/LDSO \
+    && mkdir build \
+    && cd build \
+    && cmake -DCMAKE_BUILD_TYPE=Release .. \
+    && make -j$(nproc)
+
+COPY .run_ldso.sh /workspace/run_ldso.sh
+WORKDIR /workspace/LDSO
+CMD ["bash", "/workspace/run_ldso.sh"]

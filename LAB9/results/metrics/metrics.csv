@@ -1,0 +1,4 @@
+algorithm,alignment,trajectory_poses,ape_translation_rmse_m,ape_translation_mean_m,ape_translation_median_m,ape_translation_max_m,rpe_translation_1m_rmse_m,ape_rotation_rmse_deg
+ORB-SLAM3,SE3,3678,0.034809,0.032136,0.031950,0.070173,0.020007,1.347895
+Kimera-VIO,SE3,815,0.227000,0.198633,0.187979,0.510726,0.058157,2.075848
+LDSO,Sim3+cam0_to_body,703,0.040477,0.032074,0.023410,0.116135,0.026532,1.311255
